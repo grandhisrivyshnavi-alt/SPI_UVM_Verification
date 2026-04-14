@@ -7,10 +7,6 @@ This project implements a **UVM-based verification environment** for an **APB-ba
 The testbench validates communication between the **APB control interface** and **SPI data interface** using a structured and reusable UVM architecture.
 
 
-## 🏗️ Testbench Architecture
-
-![TB Architecture](spi_tb_architecture.png)
-
 The architecture is divided into:
 
 ### 🔹 Test Layer
@@ -27,9 +23,6 @@ The architecture is divided into:
   * SPI Agent
   * Scoreboard
 
-## 📡 SPI Core Pin Diagram
-
-![SPI Pin Diagram](pin_diagram.png)
 ### APB Interface
 
 * Inputs: `PCLK`, `PRESETn`, `PSEL`, `PENABLE`, `PWRITE`, `PADDR`, `PWDATA`
