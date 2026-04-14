@@ -1,0 +1,42 @@
+module top;
+	import spi_apb_pkg::*;
+	import uvm_pkg::*;
+	`include "uvm_macros.svh"
+
+	bit clock;
+	
+	always begin
+		clock=1'b0;
+		#10 clock= ~clock;
+	end
+
+	apb_intf APB(clock);
+	spi_intf SPI(clock);
+
+	top_module DUT(.pclk(APB.pclk),
+		.presetn(APB.presetn),
+		.paddr_i(APB.paddr),
+		.psel_i(APB.psel),
+		.penable_i(APB.penable),
+		.pwrite_i(APB.pwrite),
+		.pwdata_i(APB.pwdata),
+		.miso_i(SPI.miso),
+		.prdata_o(APB.prdata),
+		.pready_o(APB.pready),
+		.pslverr_o(APB.pslverr),
+		.mosi_o(SPI.mosi),
+		.ss_o(SPI.ss),
+		.sclk_o(SPI.sclk),
+		.spi_interrupt_request());
+ 	initial begin
+		
+		`ifdef VCS
+        	 $fsdbDumpvars(0, top);
+        	`endif	
+	
+		uvm_config_db #(virtual apb_intf)::set(null,"*","apb_intf",APB);
+		uvm_config_db #(virtual spi_intf)::set(null,"*","spi_intf",SPI);
+		// Call run_test
+		run_test("spi_apb_test");
+	end
+endmodule: top

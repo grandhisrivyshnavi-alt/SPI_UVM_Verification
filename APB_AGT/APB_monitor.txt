@@ -1,0 +1,19 @@
+class apb_monitor extends uvm_monitor;
+
+	`uvm_component_utils(apb_monitor)
+
+	uvm_analysis_port #(apb_xtn) apb_mon_port;
+	
+	extern function new(string name ="apb_monitor",uvm_component parent);
+	extern function void build_phase(uvm_phase phase);
+endclass: apb_monitor
+
+
+function apb_monitor::new(string name ="apb_monitor",uvm_component parent);
+	super.new(name,parent);
+	apb_mon_port=new("apb_mon_port",this);
+endfunction:new
+
+function void apb_monitor:: build_phase(uvm_phase phase);
+	super.build_phase(phase);
+endfunction: build_phase

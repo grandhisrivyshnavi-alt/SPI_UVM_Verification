@@ -1,0 +1,12 @@
+class spi_sequence extends uvm_sequence;
+
+	`uvm_object_utils(spi_sequence)
+	spi_agt_config s_cfg;
+	
+	extern function new (string name ="apb_sequence");
+endclass
+
+function spi_sequence::new(string name="apb_sequence");
+	super.new(name);
+endfunction: new
+

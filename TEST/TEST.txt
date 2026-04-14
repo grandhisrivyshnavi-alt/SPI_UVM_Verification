@@ -1,0 +1,65 @@
+class spi_apb_test extends uvm_test;
+	`uvm_component_utils(spi_apb_test)
+	
+	spi_apb_env_config env_cfgh;
+	spi_agt_config spi_cfgh;
+	apb_agt_config apb_cfgh;
+	
+	spi_apb_env envh;
+
+	bit has_apb_agt=1;
+	bit has_spi_agt=1;
+
+	extern function new(string name="spi_apb_test",uvm_component parent);
+	extern function void build_phase(uvm_phase phase);
+	extern function void config_spi_apb();
+	extern function void start_of_simulation_phase(uvm_phase phase);	
+endclass: spi_apb_test
+
+function spi_apb_test:: new(string name = "spi_apb_test",uvm_component parent);
+	super.new(name,parent);
+endfunction: new
+
+function void spi_apb_test::config_spi_apb();
+	if(has_apb_agt==1) begin
+		apb_cfgh.is_active=UVM_ACTIVE;
+		if(!uvm_config_db #(virtual apb_intf)::get(this,"","apb_intf",apb_cfgh.a_if))
+			`uvm_fatal("VIF CONFIG","cannot get()interface a_if from uvm_config_db in spi_apb_test") 
+		env_cfgh.a_tb_cfg = apb_cfgh;
+	end
+	
+	if(has_spi_agt==1) begin
+		spi_cfgh.is_active=UVM_ACTIVE;
+		if(!uvm_config_db #(virtual spi_intf)::get(this,"","spi_intf",spi_cfgh.s_if))
+			`uvm_fatal("VIF CONFIG","cannot get()interface s_if from uvm_config_db in spi_apb_test") 
+		env_cfgh.s_tb_cfg = spi_cfgh;
+	end
+
+	env_cfgh.has_apb_agt=has_apb_agt;
+	env_cfgh.has_spi_agt=has_spi_agt;
+	
+	uvm_config_db #(spi_apb_env_config)::set(this,"*","spi_apb_env_config",env_cfgh);
+
+endfunction: config_spi_apb
+
+function void spi_apb_test::build_phase(uvm_phase phase);
+	env_cfgh = spi_apb_env_config::type_id::create("env_cfgh");
+
+	if(has_apb_agt==1)
+		apb_cfgh = apb_agt_config::type_id::create("apb_cfgh");
+
+	if(has_spi_agt==1)
+		spi_cfgh = spi_agt_config::type_id::create("spi_cfgh");
+
+	config_spi_apb();
+
+	super.build_phase(phase);
+
+	envh = spi_apb_env::type_id::create("envh",this);
+
+endfunction
+
+function void spi_apb_test::start_of_simulation_phase(uvm_phase phase);
+	uvm_top.print_topology();
+endfunction: start_of_simulation_phase	
+

@@ -1,0 +1,19 @@
+interface spi_intf (input bit clk);
+	
+	logic sclk,ss,miso,mosi;
+	
+	clocking spi_drv_cb@(posedge clk);
+		default input #1 output #0;
+		input sclk,ss,mosi;
+		output miso;
+	endclocking: spi_drv_cb
+
+	clocking spi_mon_cb @(posedge clk);
+		default input #1 output #0;
+		input sclk,ss,mosi,miso;
+	endclocking
+
+	modport SPI_DRV_MP(clocking spi_drv_cb);
+	modport SPI_MON_MP(clocking spi_mon_cb);
+
+endinterface

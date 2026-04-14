@@ -1,0 +1,36 @@
+class spi_agent extends uvm_agent;
+
+	`uvm_component_utils(spi_agent)
+	
+	//handles of spi_driver, spi_monitor,spi_sequencer, apb_agt_config
+	spi_driver spi_drvh;
+	spi_monitor spi_monh;
+	spi_sequencer spi_seqrh;
+
+	spi_agt_config s_cfg;
+
+	extern function new(string name = "spi_agent", uvm_component parent);
+	extern function void build_phase(uvm_phase phase);
+	extern function void connect_phase(uvm_phase phase);
+endclass
+
+function spi_agent:: new(string name = "spi_agent", uvm_component parent);
+	super.new(name,parent);
+endfunction:new
+
+function void spi_agent :: build_phase(uvm_phase phase);
+	super.build_phase(phase);
+	if(!uvm_config_db #(spi_agt_config)::get(this,"","spi_agt_config", s_cfg))
+		`uvm_fatal("CONFIG AGT","the spi_agt_config is not getting in spi_agent");
+	spi_monh = spi_monitor::type_id::create("spi_monh",this);
+	if(s_cfg.is_active==UVM_ACTIVE) begin
+		spi_drvh = spi_driver::type_id::create("spi_driver",this);
+		spi_seqrh = spi_sequencer::type_id::create("spi_sequencer",this);
+	end
+endfunction: build_phase
+
+function void spi_agent:: connect_phase(uvm_phase phase);
+	if(s_cfg.is_active==UVM_ACTIVE) begin
+		spi_drvh.seq_item_port.connect(spi_seqrh.seq_item_export);
+  	end
+endfunction: connect_phase

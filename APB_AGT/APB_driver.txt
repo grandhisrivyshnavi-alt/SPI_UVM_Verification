@@ -1,0 +1,16 @@
+class apb_driver extends uvm_driver #(apb_xtn);
+
+	`uvm_component_utils(apb_driver)
+
+	extern function new(string name ="apb_driver",uvm_component parent);
+	extern function void build_phase(uvm_phase phase);
+endclass: apb_driver
+
+
+function apb_driver::new(string name ="apb_driver",uvm_component parent);
+	super.new(name,parent);
+endfunction:new
+
+function void apb_driver:: build_phase(uvm_phase phase);
+	super.build_phase(phase);
+endfunction: build_phase

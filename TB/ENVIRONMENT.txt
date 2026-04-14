@@ -1,0 +1,49 @@
+class spi_apb_env extends uvm_env;
+	`uvm_component_utils(spi_apb_env)
+
+	apb_agt_top apb_agnth;
+	spi_agt_top spi_agnth;
+	
+	spi_apb_sb sbh;
+	
+	spi_apb_env_config cfgh;
+	
+	extern function new(string name = "spi_apb_env", uvm_component parent);
+	extern function void build_phase(uvm_phase phase);
+	extern function void connect_phase(uvm_phase phase);
+
+endclass
+
+function spi_apb_env::new(string name= "spi_apb_env", uvm_component parent);
+	super.new(name,parent);
+endfunction: new
+
+function void spi_apb_env::build_phase(uvm_phase phase);
+
+	if(!uvm_config_db #(spi_apb_env_config)::get(this,"","spi_apb_env_config",cfgh))
+		`uvm_fatal("CONFIG ENV","the spi_apb_env_config is not getting in spi_apb_env")
+
+
+	if(cfgh.has_apb_agt==1) begin
+		uvm_config_db #(apb_agt_config)::set(this,"*","apb_agt_config",cfgh.a_tb_cfg);
+		apb_agnth = apb_agt_top::type_id::create("apb_agnth",this);
+	end
+	
+	if(cfgh.has_spi_agt==1) begin
+		uvm_config_db #(spi_agt_config)::set(this,"*","spi_agt_config",cfgh.s_tb_cfg);
+		spi_agnth = spi_agt_top::type_id::create("spi_agnth",this);
+	end
+
+	super.build_phase(phase);
+
+	if(cfgh.has_scoreboard==1) 
+		sbh = spi_apb_sb::type_id::create("sbh",this);
+
+endfunction: build_phase
+
+function void spi_apb_env::connect_phase(uvm_phase phase);
+	if(cfgh.has_scoreboard==1) begin
+		apb_agnth.apb_agth.apb_monh.apb_mon_port.connect(sbh.fifo_apb.analysis_export);
+		spi_agnth.spi_agth.spi_monh.spi_mon_port.connect(sbh.fifo_spi.analysis_export);
+	end
+endfunction: connect_phase

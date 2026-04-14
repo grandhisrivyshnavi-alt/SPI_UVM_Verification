@@ -1,0 +1,19 @@
+class spi_apb_sb extends uvm_scoreboard;
+
+	`uvm_component_utils(spi_apb_sb)
+	
+	uvm_tlm_analysis_fifo #(spi_xtn) fifo_spi;
+	uvm_tlm_analysis_fifo #(apb_xtn) fifo_apb;
+
+	apb_agt_config a_cfg;
+	
+	extern function new (string name ="spi_apb_sb",uvm_component parent);
+endclass
+
+function spi_apb_sb::new(string name="spi_apb_sb",uvm_component parent);
+	super.new(name,parent);
+	fifo_apb=new("fifo_apb",this);
+	fifo_spi=new("fifo_spi",this);
+
+endfunction: new
+

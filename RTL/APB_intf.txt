@@ -1,0 +1,23 @@
+interface apb_intf (input bit clk);
+	bit pclk;
+	logic presetn,psel,penable,pwrite,pready,pslverr;
+	logic [2:0] paddr;
+	logic [7:0] pwdata,prdata;
+	
+	assign pclk=clk;
+	
+	clocking apb_drv_cb@(posedge pclk);
+		default input #1 output #0;
+		output presetn,psel,penable,pwrite,pwdata,paddr;
+		input pready,pslverr,prdata;
+	endclocking: apb_drv_cb
+
+	clocking apb_mon_cb@(posedge pclk);
+		default input #1 output #0;
+		input presetn,psel,penable,pwrite,pwdata,paddr,pready,pslverr,prdata;
+	endclocking:apb_mon_cb
+
+	modport APB_DRV_MP (clocking apb_drv_cb);
+	modport APB_MON_MP (clocking apb_mon_cb);
+
+endinterface

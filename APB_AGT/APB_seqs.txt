@@ -1,0 +1,12 @@
+class apb_sequence extends uvm_sequence;
+
+	`uvm_object_utils(apb_sequence)
+	apb_agt_config a_cfg;
+	
+	extern function new (string name ="apb_sequence");
+endclass
+
+function apb_sequence::new(string name="apb_sequence");
+	super.new(name);
+endfunction: new
+

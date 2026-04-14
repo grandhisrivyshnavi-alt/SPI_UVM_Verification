@@ -1,0 +1,32 @@
+class apb_xtn extends uvm_sequence_item;
+	`uvm_object_utils(apb_xtn)
+	rand bit presetn,pwrite;
+	bit psel,penable;
+	rand bit [2:0]paddr;
+	rand bit [7:0]pwdata;
+	bit [7:0]prdata;
+	bit pready,pslverr;
+
+	extern function new(string name ="apb_xtn");
+	extern function void do_print(uvm_printer printer);
+
+endclass: apb_xtn
+
+function apb_xtn::new(string name = "apb_xtn");
+	super.new(name);
+endfunction: new
+
+function void apb_xtn::do_print(uvm_printer printer);
+
+	super.do_print(printer);
+	printer.print_field("PRESETn", this.presetn, 1, UVM_BIN);
+	printer.print_field("PWRITE",  this.pwrite,  1, UVM_BIN);
+	printer.print_field("PSEL",    this.psel,    1, UVM_BIN);
+	printer.print_field("PENABLE", this.penable, 1, UVM_BIN);
+	printer.print_field("PREADY",  this.pready,  1, UVM_BIN);
+	printer.print_field("PADDR",   this.paddr,   3, UVM_BIN);
+	printer.print_field("PWDATA",  this.pwdata,  8, UVM_BIN);
+	printer.print_field("PRDATA",  this.prdata,  8, UVM_BIN);
+	printer.print_field("PSLVERR", this.pslverr, 1, UVM_BIN);
+
+endfunction: do_print

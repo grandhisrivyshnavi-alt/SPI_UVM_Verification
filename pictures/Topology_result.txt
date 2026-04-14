@@ -1,0 +1,48 @@
+UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------
+Name                         Type                        Size  Value
+--------------------------------------------------------------------
+uvm_test_top                 spi_apb_test                -     @469 
+  envh                       spi_apb_env                 -     @486 
+    apb_agnth                apb_agt_top                 -     @499 
+      apb_agth               apb_agent                   -     @633 
+        apb_driver           apb_driver                  -     @663 
+          rsp_port           uvm_analysis_port           -     @680 
+          seq_item_port      uvm_seq_item_pull_port      -     @671 
+        apb_monh             apb_monitor                 -     @646 
+          apb_mon_port       uvm_analysis_port           -     @654 
+        apb_sequencer        apb_sequencer               -     @689 
+          rsp_export         uvm_analysis_export         -     @697 
+          seq_item_export    uvm_seq_item_pull_imp       -     @803 
+          arbitration_queue  array                       0     -    
+          lock_queue         array                       0     -    
+          num_last_reqs      integral                    32    'd1  
+          num_last_rsps      integral                    32    'd1  
+    sbh                      spi_apb_sb                  -     @519 
+      fifo_apb               uvm_tlm_analysis_fifo #(T)  -     @527 
+        analysis_export      uvm_analysis_imp            -     @571 
+        get_ap               uvm_analysis_port           -     @562 
+        get_peek_export      uvm_get_peek_imp            -     @544 
+        put_ap               uvm_analysis_port           -     @553 
+        put_export           uvm_put_imp                 -     @535 
+      fifo_spi               uvm_tlm_analysis_fifo #(T)  -     @580 
+        analysis_export      uvm_analysis_imp            -     @624 
+        get_ap               uvm_analysis_port           -     @615 
+        get_peek_export      uvm_get_peek_imp            -     @597 
+        put_ap               uvm_analysis_port           -     @606 
+        put_export           uvm_put_imp                 -     @588 
+    spi_agnth                spi_agt_top                 -     @511 
+      spi_agth               spi_agent                   -     @817 
+        spi_driver           spi_driver                  -     @847 
+          rsp_port           uvm_analysis_port           -     @864 
+          seq_item_port      uvm_seq_item_pull_port      -     @855 
+        spi_monh             spi_monitor                 -     @830 
+          spi_mon_port       uvm_analysis_port           -     @838 
+          spi_sequencer        spi_sequencer             -     @873 
+          rsp_export         uvm_analysis_export         -     @881 
+          seq_item_export    uvm_seq_item_pull_imp       -     @987 
+          arbitration_queue  array                       0     -    
+          lock_queue         array                       0     -    
+          num_last_reqs      integral                    32    'd1  
+          num_last_rsps      integral                    32    'd1  
+--------------------------------------------------------------------
